@@ -1,0 +1,13 @@
+input:
+3
+output:
+Please enter the number you want to alloc
+The elements of the dynamic array is
+10	10	10
+---
+input:
+1
+output:
+Please enter the number you want to alloc
+The elements of the dynamic array is
+10

@@ -1,0 +1,17 @@
+input:
+hello world
+output:
+Please enter a sentense:
+There are 2 words in this sentense.
+---
+input:
+one
+output:
+Please enter a sentense:
+There are 1 words in this sentense.
+---
+input:
+  a  b 
+output:
+Please enter a sentense:
+There are 2 words in this sentense.

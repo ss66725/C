@@ -1,0 +1,21 @@
+input:
+0
+output:
+Please enter the number you want to find
+6	6	6	6
+---
+input:
+1
+output:
+Please enter the number you want to find
+5	7	8	6
+The failed scores are below
+5
+---
+input:
+3
+output:
+Please enter the number you want to find
+4	5	7	6
+The failed scores are below
+4	5

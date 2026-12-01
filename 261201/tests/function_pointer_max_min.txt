@@ -1,0 +1,21 @@
+input:
+5 3
+1
+output:
+Please enter two integer!
+Please enter the Mode you want to choose!
+The answer is 5
+---
+input:
+5 5
+output:
+Please enter two integer!
+These two numbers are equal!
+---
+input:
+3 9
+2
+output:
+Please enter two integer!
+Please enter the Mode you want to choose!
+The answer is 3

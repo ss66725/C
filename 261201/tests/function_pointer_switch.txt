@@ -1,0 +1,15 @@
+input:
+5 3
+output:
+Please enter two number!
+The max number is :5
+The min number is :3
+The summary of these numbers is :8
+---
+input:
+-2 7
+output:
+Please enter two number!
+The max number is :7
+The min number is :-2
+The summary of these numbers is :5

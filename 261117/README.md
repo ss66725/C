@@ -7,12 +7,14 @@
 | 文件 | 内容 |
 |---|---|
 | `dynamic_list_create.c` | `malloc` 在循环里建三个节点，尾插法连成链表，遍历输出后逐个释放 |
+| `static_list_insert_manual.c` | 静态链表：`s1→s2→s3` 串好后，把 `s4` 手动插到 `s2` 后面，再遍历一次 |
 | `vla_array_max.c` | 变长数组（VLA）：按输入的大小定义数组，填充后求最大值 |
 | `bubble_sort_desc.c` | 冒泡排序：三个数从大到小 |
 | `selection_sort_random.c` | 选择排序：随机数排序（降序） |
 | `bubble_sort_random.c` | 冒泡排序：随机数排序（升序） |
 | `matrix_max_position.c` | 二维数组找最大值，同时记录行、列下标 |
-| `count_words.c` | 统计输入句子里的单词个数 |
+| `count_words.c` | 统计输入句子里的单词个数（`fgets` 读整行） |
+| `word_count_scanf.c` | 统计输入句子里的单词个数（`scanf` 读整行，逐字符扫描） |
 
 ## 知识点
 
@@ -26,6 +28,11 @@
 - **赋值永远是右边给左边。** 想让 `tail` 指向新节点写 `tail = s`，不是 `s = tail`。写反了 `tail` 永远是 `NULL`，第二轮直接段错误。
 - **释放不能直接 `free(p); p = p->next;`**，会读到已归还的内存（use-after-free）。正确：`t = head; head = head->next; free(t);`。
 - `free` 认的是**地址**，不是变量名，`s`/`head`/`t` 装的是同一个地址。
+
+### 静态链表手动插入
+
+- 静态链表的节点是普通局部变量（`s1`…`s4`），地址固定，靠 `next` 指针串起来。
+- 插入 = **先改新节点的 `next`，再改前驱的 `next`**。顺序反了会丢掉原链表的后半段。
 
 ### 变长数组
 
@@ -44,6 +51,7 @@
 - `bool` 需要 `#include <stdbool.h>`。
 - `gets` 在 C11 已被移除（无法限制长度），改用 `fgets(arr, sizeof(arr), stdin)`。
 - 统计单词数的思路：遇到空格 → 标记断开；遇到非空格且刚才断开 → 新单词开始，计数加一。
+- `scanf("%127[^\n]", arr)` 读一行到换行前；`%127` 限长，`[^\n]` 表示“不是换行的字符都收”，避免溢出。
 
 ## 本次改动
 
@@ -51,15 +59,19 @@
 - **修复 `matrix_max_position.c`**：`row`、`column` 增加初值 `0`。原代码在最大值位于 `arr[0][0]` 时会打印未初始化的值。
 - **修复 `count_words.c`**：补 `#include <stdbool.h>`（原代码 `bool` 未声明，编译失败）；`gets` 换成 `fgets`；缓冲区从 16 加到 128。
 - 补充 4 个可自动测试程序的期望输出。
+- 补充 `static_list_insert_manual.c`（静态链表手动插入），加入文件表与测试。
+- **修复原 `09.c`**：`char *arr[];` 是不完整类型、`scanf("%s", arr[])` 语法错误，无法编译。改写为 `word_count_scanf.c`，用 `scanf("%127[^\n]")` 读整行后逐字符扫描分词。
 
 ## 期望输出说明
 
 | 程序 | 说明 |
 |---|---|
 | `dynamic_list_create` | 无输入，输出固定的三个学生 |
+| `static_list_insert_manual` | 无输入，输出插入前后的两次链表遍历 |
 | `vla_array_max` | 输入数组长度，程序填充 `i+10` 并求最大值 |
 | `bubble_sort_desc` | 输入三个数，输出从大到小的结果 |
 | `matrix_max_position` | 输入 12 个数，输出最大值及其行列下标 |
 | `count_words` | 输入一句话，输出单词个数 |
+| `word_count_scanf` | 输入一句话，输出单词个数 |
 
 `selection_sort_random.c` 和 `bubble_sort_random.c` 用 `srand(time(NULL))` 生成随机数，每次输出不同，无法写固定的期望输出，因此不提供 `tests/`。
