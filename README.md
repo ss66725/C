@@ -16,6 +16,7 @@
 | [261120](261120/README.md) | 动态链表、共用体、枚举、typedef、函数 | 从零重写动态链表、union 共用内存、枚举配 switch、typedef 起别名、函数声明与递归 |
 | [261123](261123/README.md) | 文件读写 | fopen/fclose、fputc/fgetc、fputs/fgets、fprintf/fscanf、fwrite/fread
 | [261201](261201/README.md) | 函数指针、行指针、动态内存 | 函数指针选运算、行指针筛不及格、指针数组、malloc 动态数组 |
+| [261204](261204/README.md) | 结构体指针、动态链表、学生成绩管理 | 结构体指针两种写法、尾插链表与释放、菜单驱动作业与文件持久化 |
 | [autumn_practice](autumn_practice/README.md) | 秋季练习 | 按题号排列，从基础语法到递归 |
 
 ## 运行测试

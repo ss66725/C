@@ -1,0 +1,9 @@
+input:
+Tom Jack Amy
+output:
+Please enter your name!
+Please enter your name!
+Please enter your name!
+name:Tom
+name:Jack
+name:Amy
