@@ -13,13 +13,26 @@ int main(void) {
     }
     int asw = 0;
     int i, j, winner;
+    int c;
     printf("Press 1 to start\n");
-    scanf("%d", &asw);
+    while(1){
+        if(scanf("%d", &asw)!=1){
+            printf("Invalid value. Please enter again!\n");
+            int c;
+            while((c=getchar())!='\n'&&c!=EOF){}
+            continue;
+        }
+        break;
+    }
     int move = 0;
     while (asw) {
         printf("player1 where do you wanna go?\n");
         while (1) {
-            scanf("%d %d", &i, &j);
+            if (scanf("%d %d", &i, &j)!=2){
+                printf("Invalid value. Please enter again!\n");
+                while((c=getchar())!='\n'&&c!=EOF){}
+                continue;    
+            }
             if (i < 0 || i > 2 || j < 0 || j > 2) { printf("Out of range!\n"); continue; }
             if (a[i][j] == 0 || a[i][j] == 1) { printf("Occupied!\n"); continue; }
             break;
@@ -44,7 +57,11 @@ int main(void) {
 
         printf("player2 where do you wanna go?\n");
         while (1) {
-            scanf("%d %d", &i, &j);
+            if (scanf("%d %d", &i, &j)!=2){
+                printf("Invalid value. Please enter again!\n");
+                while((c=getchar())!='\n'&&c!=EOF){}
+                continue;    
+            }
             if (i < 0 || i > 2 || j < 0 || j > 2) { printf("Out of range!\n"); continue; }
             if (a[i][j] == 0 || a[i][j] == 1) { printf("Occupied!\n"); continue; }
             break;
